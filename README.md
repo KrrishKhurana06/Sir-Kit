@@ -108,8 +108,13 @@ pip install -e .
 # pip install transformers==5.26.0 optimum[onnxruntime]==2.3.1 accelerate==1.16.0 onnx==1.23.2
 
 # Configure cache directories (required before downloads)
+# PowerShell (Windows):
 $env:HF_HOME = "D:\cache\huggingface"
 $env:TMPDIR = "E:\tmp"
+
+# Bash (Linux/macOS/Git Bash):
+# export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
+# export TMPDIR="${TMPDIR:-/tmp}"
 
 # Run
 python -m sirkit
