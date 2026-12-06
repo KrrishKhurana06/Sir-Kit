@@ -1,0 +1,98 @@
+[project]
+name = "sirkit"
+version = "0.1.0"
+description = "JARVIS-inspired personal AI assistant"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "Sir-Kit Team", email = "dev@sirkit.local"}
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # Config & validation
+    "pydantic>=2.8",
+    "pydantic-settings>=2.3",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+
+    # Logging & CLI
+    "loguru>=0.7",
+    "rich>=13.7",
+
+    # Async & utilities
+    "anyio>=4.4",
+    "tenacity>=8.3",
+
+    # Audio I/O
+    "sounddevice>=0.4.7",
+    "numpy>=1.26",
+    "scipy>=1.13",
+
+    # Windows automation
+    "pywin32>=308",
+    "uiautomation>=2.0",
+    "pynput>=1.7",
+    "psutil>=5.9",
+    "watchdog>=4.0",
+
+    # Database & memory
+    "chromadb==0.5.20",
+    "sqlite-utils>=3.37",
+
+    # Browser automation
+    "playwright>=1.44",
+
+    # Testing
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "hypothesis>=6.98",
+]
+
+[project.optional-dependencies]
+ml = [
+    "llama-cpp-python==0.2.80",
+    "faster-whisper>=1.1",
+    "piper-tts>=1.2",
+    "openwakeword>=0.5",
+    "tflite-runtime>=2.14",
+    "onnxruntime-gpu>=1.18",
+    "silero-vad>=5.0",
+]
+
+dev = [
+    "ruff>=0.5.0",
+    "mypy>=1.10",
+    "pre-commit>=3.6",
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "UP", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false

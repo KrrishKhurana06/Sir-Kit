@@ -1,0 +1,68 @@
+app:
+  name: "Sir-Kit"
+  version: "0.1.0"
+  data_dir: "D:/Sir-Kit/data"
+  models_dir: "D:/Sir-Kit/models"
+  cache_dir: "E:/Sir-Kit/cache"
+
+audio:
+  sample_rate_in: 48000
+  sample_rate_vad: 16000
+  sample_rate_tts: 22050
+  block_size: 480
+  input_device: null
+  output_device: null
+
+voice:
+  vad:
+    threshold: 0.5
+    min_speech_ms: 250
+    min_silence_ms: 100
+  wakeword:
+    model: "hey_rhasspy_v0.1.onnx"
+    sensitivity: 0.5
+    confirmation_count: 2
+    confirmation_window_s: 3
+    cooldown_s: 2
+    mode: "wakeword"
+  asr:
+    model: "small.en"
+    device: "cuda"
+    compute_type: "int8_float16"
+    beam_size: 5
+    vad_filter: true
+  tts:
+    model: "en_US-lessac-medium.onnx"
+    length_scale: 1.0
+    stream_chunk_chars: 120
+
+llm:
+  primary:
+    model: "qwen2.5-3b-instruct-q4_k_m.gguf"
+    n_gpu_layers: 999
+    n_ctx: 8192
+    n_batch: 512
+    temperature: 0.7
+    top_p: 0.95
+  fallback:
+    model: "phi-3.5-mini-instruct-q4_k_m.gguf"
+    n_gpu_layers: 999
+
+memory:
+  chroma:
+    persist_dir: "D:/Sir-Kit/data/memory/chromadb"
+    collection: "conversations"
+  episodic_retention_days: 365
+
+windows:
+  approval_required:
+    - file_delete
+    - send_message
+    - install_software
+    - system_setting
+    - browser_submit
+    - youtube_publish
+
+security:
+  audit_log: "D:/Sir-Kit/data/logs/audit.sqlite3"
+  encrypt_secrets: true

@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.venv/
+venv/
+env/
+ENV/
+
+# uv
+uv.lock
+
+# Project data (large files, machine-specific)
+models/
+data/
+*.gguf
+*.onnx
+*.tflite
+*.bin
+*.pt
+*.pth
+
+# Config secrets
+config/local.yaml
+config/secrets.yaml
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Cache
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright
+playwright/.cache/
+
+# Temporary files
+*.tmp
+*.temp
+# Archives
+*.tar.gz
+*.tar
+*.zip
+*.whl
